@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign → Text + Speech</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/ort.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4/hands.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils@0.4/drawing_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.4/camera_utils.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="left">
+      <video id="video" playsinline></video>
+      <canvas id="overlay"></canvas>
+    </div>
+    <div class="right">
+      <h1>Sign → Text + Speech</h1>
+      <div id="output">Waiting for prediction...</div>
+      <div class="controls">
+        <button id="speakBtn">Speak again</button>
+        <label class="lang">
+          Language:
+          <select id="langSelect">
+            <option value="en-US" selected>English (US)</option>
+            <option value="en-IN">English (India)</option>
+            <option value="hi-IN">Hindi (India)</option>
+          </select>
+        </label>
+      </div>
+      <div class="note">
+        Place your ONNX model at <code>model/model.onnx</code>. Labels in <code>model/labels.json</code>.
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

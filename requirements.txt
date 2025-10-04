@@ -1,0 +1,10 @@
+torch
+mediapipe==0.10.14
+opencv-python
+numpy==1.26.4
+pandas
+scikit-learn
+onnx
+onnxruntime
+skl2onnx
+pyttsx3
